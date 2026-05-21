@@ -1,0 +1,395 @@
+/* ---------- RESET & GLOBAL ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.2s ease;
+}
+
+/* ---------- LIGHT & DARK MODE VARIABLES ---------- */
+:root {
+  /* Light mode (default) */
+  --bg-body: #f0f4f8;
+  --bg-card: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 25px 35px -12px rgba(0, 0, 0, 0.18);
+  --text-primary: #1a2c3e;
+  --text-secondary: #2c4b6e;
+  --text-muted: #5b6e8c;
+  --accent: #2563eb;
+  --accent-soft: #eff4ff;
+  --toggle-bg: #cbd5e1;
+  --toggle-knob: #ffffff;
+  --badge-bg: #2563eb10;
+  --badge-text: #2563eb;
+  --img-overlay: rgba(0, 0, 0, 0.05);
+}
+
+body.dark {
+  --bg-body: #0a0f1c;
+  --bg-card: #111827;
+  --card-border: rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 24px 36px -12px rgba(0, 0, 0, 0.5);
+  --text-primary: #eef2ff;
+  --text-secondary: #cbd5e6;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --toggle-bg: #334155;
+  --toggle-knob: #f1f5f9;
+  --badge-bg: #60a5fa20;
+  --badge-text: #7aaef5;
+  --img-overlay: rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- MAIN GALLERY STRUCTURE ---------- */
+.gallery-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--card-border);
+}
+
+.title-section h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+}
+
+.title-section p {
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+}
+
+/* ----- MODERN TOGGLE (Light/Dark) ----- */
+.theme-switch-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.theme-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 32px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--toggle-bg);
+  border-radius: 34px;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--toggle-knob);
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider:before {
+  transform: translateX(32px);
+}
+
+/* Sun/Moon icons inside slider */
+.slider-icons {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+  pointer-events: none;
+}
+
+.slider-icons span:first-child {
+  opacity: 0.8;
+}
+
+body.dark .slider-icons span:first-child {
+  opacity: 0.5;
+}
+
+.slider-icons span:last-child {
+  opacity: 0.5;
+}
+
+body.dark .slider-icons span:last-child {
+  opacity: 1;
+}
+
+/* 3-COLUMN CARD GRID (Responsive) */
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* PRODUCT CARD */
+.product-card {
+  background: var(--bg-card);
+  border-radius: 1.75rem;
+  width: 300px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--card-border);
+  transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+  transform: translateY(0px);
+  display: flex;
+  flex-direction: column;
+  /* Fade-in + slide animation */
+  animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+  opacity: 0;
+}
+
+/* HOVER EFFECT: lift + stronger shadow + subtle scale */
+.product-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+}
+
+/* Card image container with gradients and patterns */
+.card-img {
+  height: 230px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: transform 0.45s ease;
+}
+
+.product-card:hover .card-img {
+  transform: scale(1.02);
+}
+
+/* Individual card images with unique gradients */
+.card-img-1 {
+  background-image: linear-gradient(125deg, #1f2b3c, #2c3e50), repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 8px);
+  background-blend-mode: overlay;
+}
+
+.card-img-2 {
+  background-image: linear-gradient(135deg, #1e2a3e, #16222e), radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: cover, 20px 20px;
+  background-blend-mode: overlay;
+}
+
+.card-img-3 {
+  background-image: linear-gradient(145deg, #212c38, #1b2530), repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 12px);
+  background-blend-mode: overlay;
+}
+
+/* Product badge */
+.card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--badge-bg);
+  backdrop-filter: blur(8px);
+  padding: 0.3rem 0.9rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--badge-text);
+  border: 1px solid var(--accent);
+}
+
+/* Card content */
+.card-content {
+  padding: 1.5rem 1.2rem 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.product-desc {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.old-price {
+  font-size: 0.8rem;
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Explore Button */
+.btn-detail {
+  background: var(--accent-soft);
+  border: none;
+  padding: 0.75rem 0;
+  border-radius: 2.5rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  border: 1px solid transparent;
+}
+
+.btn-detail:hover {
+  background: var(--accent);
+  color: white;
+  transform: scale(0.98);
+  gap: 0.7rem;
+  border-color: var(--accent);
+}
+
+/* KEYFRAME ANIMATION (fade + slide up) */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered animation delays for each card */
+.product-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.product-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.product-card:nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+/* Responsive Design */
+@media (max-width: 780px) {
+  .cards-grid {
+    gap: 1.5rem;
+  }
+  
+  .gallery-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .product-card {
+    width: 280px;
+  }
+  
+  .title-section h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 3.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--card-border);
+  padding-top: 1.8rem;
+}
+
+/* Accessibility focus styles */
+.toggle-switch input:focus + .slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-detail:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Product Gallery | Light/Dark Mode Showcase</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="gallery-container">
+      <!-- Header Section -->
+      <div class="gallery-header">
+        <div class="title-section">
+          <h1>✦ PRODUCT GALLERY</h1>
+          <p>Hover to levitate • Light/Dark mode with smooth animations</p>
+        </div>
+        <div class="theme-switch-wrapper">
+          <span class="theme-label" id="theme-status-label">Light</span>
+          <label class="toggle-switch" aria-label="Toggle light/dark mode">
+            <input type="checkbox" id="darkmode-toggle" />
+            <span class="slider">
+              <span class="slider-icons">
+                <span>☀️</span>
+                <span>🌙</span>
+              </span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3-Card Grid Gallery -->
+      <div class="cards-grid">
+        <!-- Card 1 - Premium Headphones -->
+        <div class="product-card">
+          <div class="card-img card-img-1">
+            <div class="card-badge">🎧 Best Seller</div>
+          </div>
+          <div class="card-content">
+            <h3 class="product-title">Aether Sound</h3>
+            <p class="product-desc">
+              Adaptive noise cancellation, 60h battery life, spatial audio with
+              premium comfort.
+            </p>
+            <div class="price-row">
+              <span class="price">$279</span>
+              <span class="old-price">$399</span>
+            </div>
+            <button class="btn-detail" data-product="Aether Sound">
+              Explore →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 - Smartwatch -->
+        <div class="product-card">
+          <div class="card-img card-img-2">
+            <div class="card-badge">⚡ BioSense™</div>
+          </div>
+          <div class="card-content">
+            <h3 class="product-title">Orbit Chronos</h3>
+            <p class="product-desc">
+              24/7 heart rate, sleep tracking, AMOLED display, and 10-day
+              battery life.
+            </p>
+            <div class="price-row">
+              <span class="price">$199</span>
+              <span class="old-price">$299</span>
+            </div>
+            <button class="btn-detail" data-product="Orbit Chronos">
+              Explore →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 - Mechanical Keyboard -->
+        <div class="product-card">
+          <div class="card-img card-img-3">
+            <div class="card-badge">⌨️ Limited</div>
+          </div>
+          <div class="card-content">
+            <h3 class="product-title">Floe Pro</h3>
+            <p class="product-desc">
+              Hot-swappable switches, gasket mount, RGB per-key — ultimate
+              typing feel.
+            </p>
+            <div class="price-row">
+              <span class="price">$149</span>
+              <span class="old-price">$229</span>
+            </div>
+            <button class="btn-detail" data-product="Floe Pro">
+              Explore →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span
+          >✨ Hover cards for magical lift effect • Theme syncs with your
+          preference</span
+        >
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
